@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis PAI Kelas XI, Bab 2–5</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2623;--mut:#5d6a65;--line:#d9dfdb;--acc:#1f6b5a;--ok:#1d7a46;--okbg:#e3f4ea;--no:#b3261e;--nobg:#fbe7e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a18;--card:#1c2421;--ink:#e8eeeb;--mut:#9aa8a2;--line:#33403b;--acc:#5fc2a8;--ok:#6fd49a;--okbg:#17352a;--no:#ff8f86;--nobg:#3a1f1d}}
+:root[data-theme="dark"]{--bg:#141a18;--card:#1c2421;--ink:#e8eeeb;--mut:#9aa8a2;--line:#33403b;--acc:#5fc2a8;--ok:#6fd49a;--okbg:#17352a;--no:#ff8f86;--nobg:#3a1f1d}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1{font:700 1.05rem/1.2 Georgia,"Times New Roman",serif;margin:0}
+.sc{font-size:.9rem;color:var(--mut)}.sc b{color:var(--acc);font-size:1.1rem}
+main{max-width:720px;margin:0 auto;padding:16px}
+h2{font:700 1.25rem Georgia,serif;margin:28px 0 4px}
+.sub{color:var(--mut);margin:0 0 12px;font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.q p{margin:0 0 10px;white-space:pre-line}.n{font-weight:700;color:var(--acc)}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:transparent;color:inherit;font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--acc)}.o:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.o i{font-style:normal;font-weight:700;min-width:1.2em}
+.o:disabled{cursor:default}.o.ok{background:var(--okbg);border-color:var(--ok)}.o.no{background:var(--nobg);border-color:var(--no)}
+.fb{margin:10px 0 0;font-size:.92rem;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.k{background:var(--okbg);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:.93rem}
+.b{font:inherit;font-weight:600;background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.b.g{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+#res{display:none;background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:16px;margin:14px 0;text-align:center}
+</style></head><body>
+<header><h1>Kuis PAI Kelas XI, Bab 2–5</h1><div class="sc">Benar <b id="ok">0</b> dari <b id="tot">0</b> dijawab · <span id="pr">0</span>/40</div><button class="b g" id="rs">Ulangi kuis</button></header>
+<main>
+<p class="sub">Pilih satu jawaban. Kunci langsung muncul setelah kamu memilih, dan pilihan tidak bisa diubah sampai kuis diulang.</p>
+<div id="res"></div>
+<h2>A. Pilihan ganda</h2><div id="mc"></div>
+<h2>B. Uraian</h2><p class="sub">Jawab dulu di buku atau kertas, lalu tekan “Lihat kunci”.</p><div id="es"></div>
+</main>
+<script>
+const M=[
+["Hadis riwayat Muslim menyebut cabang iman tertinggi dan terendah secara berurutan adalah ....",["ucapan lā ilāha illallāh dan menyingkirkan gangguan dari jalan","salat lima waktu dan zakat","puasa Ramadan dan haji","sedekah dan menuntut ilmu","berbakti kepada orang tua dan silaturahmi"],0,"Cabang tertinggi: kalimat tauhid; terendah: menyingkirkan gangguan dari jalan."],
+["Perintah “penuhilah akad-akad (janji) itu” terdapat dalam Q.S. ....",["Al-Mā’idah/5: 1","Al-Baqarah/2: 219","Al-Hujurāt/49: 6","Qāf/50: 18","Ibrāhīm/14: 7"],0],
+["Dodi sering berjanji mengembalikan buku teman tetapi tidak menepatinya. Ini tanda munafik, yaitu ....",["berdusta ketika berbicara","ingkar ketika berjanji","berkhianat ketika dipercaya","malas beribadah","sombong ketika berjalan"],1,"Tiga tanda munafik: dusta saat bicara, ingkar janji, khianat saat diberi amanah."],
+["Rina berjanji hadir rapat OSIS, tetapi ban motornya bocor di jalan. Sikap yang tepat adalah ....",["diam saja karena sudah terlambat","segera memberi kabar, meminta maaf, dan mengusahakan datang atau menjadwalkan ulang","menyalahkan ban motornya di depan semua orang","menganggap janji batal dengan sendirinya","berpura-pura sudah hadir"],1],
+["Menurut Q.S. Ibrāhīm/14: 7, orang yang bersyukur akan ....",["ditambah nikmatnya oleh Allah Swt.","dikurangi rezekinya","dilupakan Allah Swt.","dijauhkan dari ujian","dihapus dosanya tanpa amal"],0],
+["Contoh bersyukur dengan perbuatan adalah ....",["mengucap alhamdulillāh setelah menerima rezeki","meyakini semua nikmat berasal dari Allah Swt.","menggunakan ilmu dan kemampuan untuk hal bermanfaat serta membantu sesama","memuji Allah di depan orang banyak","merasa nikmat adalah hasil usaha sendiri"],2,"Syukur dengan hati (meyakini), lisan (hamdalah), dan perbuatan (memanfaatkan nikmat)."],
+["Kandungan Q.S. Qāf/50: 18 terkait memelihara lisan adalah ....",["setiap ucapan manusia dicatat malaikat pengawas","lisan boleh bebas berbicara tanpa batas","hanya perkataan buruk yang dicatat","perkataan dalam hati pasti dihukum","malaikat hanya mencatat ucapan di masjid"],0],
+["Hadis: orang beriman kepada Allah dan hari akhir hendaknya berkata baik atau diam. Perilaku yang sesuai adalah ....",["Ani memilih diam ketika sedang marah","Budi menyebarkan kabar yang belum jelas","Cindy menertawakan kekurangan temannya","Doni berbicara panjang tanpa tujuan","Eko membalas hinaan dengan hinaan"],0],
+["Menurut hadis riwayat Muslim, balasan bagi orang yang menutupi aib sesama muslim adalah ....",["Allah menutupi aibnya di dunia dan akhirat","Allah menambah hartanya","Allah memberinya jabatan","aibnya dibuka orang lain","ia mendapat pujian manusia"],0],
+["Sinta menerima pesan berantai berisi kabar buruk tentang temannya. Sikap sesuai Q.S. Al-Hujurāt/49: 6 adalah ....",["langsung meneruskan ke grup lain","memeriksa dan mengklarifikasi kebenarannya dulu","ikut mengomentari agar tidak ketinggalan","menyimpannya untuk dipakai suatu saat","menghukum temannya tanpa bertanya"],1,"Tabayyun: meneliti kebenaran berita sebelum menerima atau menyebarkannya."],
+["Faktor internal pemicu perkelahian antarpelajar adalah ....",["pengaruh teman sebaya","kurang perhatian orang tua","emosi yang belum stabil dan mudah terpancing","lingkungan rawan","tontonan kekerasan"],2],
+["Dampak negatif perkelahian antarpelajar, kecuali ....",["jatuhnya korban luka atau jiwa","rusaknya fasilitas","tercorengnya nama sekolah","semakin eratnya persaudaraan antarpelajar","berurusan dengan pihak berwajib"],3],
+["Upaya tepat menghindari perkelahian antarpelajar adalah ....",["membentuk kelompok agar ditakuti sekolah lain","mengisi waktu luang dengan kegiatan positif","membalas ejekan dengan kekerasan","membiarkan teman yang berselisih","membawa senjata untuk berjaga-jaga"],1],
+["Sesuai Q.S. Al-Hujurāt/49: 10 (mukmin itu bersaudara, damaikanlah), perilaku yang tepat adalah ....",["Rafi mendamaikan dua temannya yang bertengkar","Sandi memihak kelompok yang lebih kuat","Tono merekam perkelahian untuk disebarkan","Umar menjauhi kedua temannya selamanya","Vino menyoraki temannya yang berkelahi"],0],
+["Menurut hadis riwayat Muslim, “Setiap yang memabukkan adalah ....”",["makruf dan setiap makruf dihindari","mubah selama sedikit","khamar dan setiap khamar haram","obat jika diminum saat sakit","halal jika tidak membuat lupa"],2],
+["Urutan turunnya ayat tentang pengharaman khamar yang benar adalah ....",["Al-Mā’idah 90 → An-Nisā’ 43 → Al-Baqarah 219","Al-Baqarah 219 → An-Nisā’ 43 → Al-Mā’idah 90","An-Nisā’ 43 → Al-Baqarah 219 → Al-Mā’idah 90","Al-Baqarah 219 → Al-Mā’idah 90 → An-Nisā’ 43","An-Nisā’ 43 → Al-Mā’idah 90 → Al-Baqarah 219"],1,"Dosa besar dan manfaat → dilarang salat dalam keadaan mabuk → wajib dijauhi."],
+["Q.S. Al-Mā’idah/5: 90 menegaskan khamar, judi, berhala, dan mengundi nasib adalah ....",["perbuatan makruh","perbuatan mubah","perbuatan keji dan termasuk perbuatan setan","kebiasaan yang dimaafkan","sarana mencari keberuntungan"],2],
+["Narkoba diharamkan dengan qiyas pada khamar. Sebab (illat) yang sama adalah ....",["sama-sama cair","sama-sama berasal dari tumbuhan","sama-sama memabukkan dan merusak akal serta kesehatan","sama-sama mahal","sama-sama disebut namanya dalam Al-Qur’an"],2],
+["Zat narkotika dalam dunia kesehatan diperbolehkan apabila ....",["dibeli bebas tanpa resep","diminum untuk bersenang-senang","digunakan sesuai resep dan pengawasan tenaga medis untuk pengobatan","dikonsumsi setiap hari agar kuat","dijual kembali"],2],
+["Diajak teman mencoba miras, sikap Rafi yang paling tepat adalah ....",["mencoba sedikit agar dianggap setia kawan","menolak tegas, menjauh, dan memilih teman yang baik","ikut asal tidak sampai mabuk","diam saja","meminta temannya merahasiakan"],1],
+["Penyampaian pesan agama oleh khatib dengan rukun dan syarat tertentu pada ibadah tertentu disebut ....",["khutbah","diskusi","ceramah umum","seminar","pidato kenegaraan"],0],
+["Yang termasuk rukun khutbah Jumat adalah ....",["bersalaman dengan jemaah","membaca selawat kepada Nabi Saw.","mengumandangkan iqamah","mengucap salam di pintu masjid","membaca azan kedua"],1,"Rukun: hamdalah, selawat, wasiat takwa, ayat Al-Qur’an, doa untuk mukminin."],
+["Syarat khatib: 1) laki-laki balig dan berakal 2) suci hadas dan najis 3) berpakaian putih 4) menutup aurat 5) bersuara merdu. Yang termasuk syarat adalah ....",["1), 3), 5)","2), 3), 5)","1), 2), 4)","3), 4), 5)","1), 3), 4)"],2],
+["Tata cara khutbah Jumat yang benar adalah ....",["satu khutbah setelah salat","dua khutbah sebelum salat dengan duduk sebentar di antaranya","dua khutbah setelah salat","satu khutbah sebelum salat sambil duduk","tiga khutbah tanpa jeda"],1],
+["Khutbah pada salat Idulfitri dan Iduladha dilaksanakan ....",["sebelum salat id","bersamaan dengan salat id","sesudah salat id","sebelum azan","tidak pernah dilakukan"],2],
+["Dika rajin salat berjamaah, jujur, dan disiplin sehingga teman-temannya meneladaninya. Ini dakwah ....",["bil lisan","bil hal","bil mal","bil kitabah","bil qira’ah"],1],
+["OSIS menggalang dana untuk korban banjir. Kegiatan ini termasuk dakwah ....",["bil lisan","bil kitabah","bil hal saja","bil mal","bil ilmi"],3],
+["Menurut Q.S. An-Nahl/16: 125, nasihat yang baik dan menyentuh hati disebut ....",["al-hikmah","al-mau’izhah al-hasanah","al-mujādalah","al-jidāl bil bātil","at-tahdīd"],1],
+["Hadis “Sampaikanlah dariku walau satu ayat” (H.R. Bukhari) menunjukkan bahwa ....",["hanya ulama besar yang boleh berdakwah","setiap muslim wajib menyampaikan ajaran Islam sesuai ilmunya","tablig hanya di masjid","tablig hanya untuk laki-laki","harus hafal Al-Qur’an dahulu"],1],
+["Q.S. Āli ‘Imrān/3: 104 menyebut penyeru kebaikan dan pencegah kemungkaran sebagai orang-orang yang ....",["beruntung","merugi","tertipu","terasing","terhukum"],0],
+["Kitab Asrār al-‘Ārifīn dan Syarāb al-‘Āsyiqīn adalah karya ....",["Hamzah Fansuri","Nuruddin Ar-Raniri","Syekh Nawawi Al-Bantani","Mbah Sholeh Darat","Abdus Samad Al-Palimbani"],0],
+["Ulama asal Ranir (Gujarat) yang menjadi penasihat agama Kesultanan Aceh dan menulis Bustānus Salātīn adalah ....",["Syekh Yusuf Al-Makasari","Abdurrauf As-Singkili","Hamzah Fansuri","Nuruddin Ar-Raniri","Syekh Nawawi Al-Bantani"],3],
+["Turjumān al-Mustafīd, kitab tafsir berbahasa Melayu, adalah karya ....",["Hamzah Fansuri","Nuruddin Ar-Raniri","Abdurrauf As-Singkili","Mbah Sholeh Darat","Syekh Yusuf Al-Makasari"],2],
+["Ulama asal Gowa yang melawan VOC lalu diasingkan ke Sri Lanka dan Afrika Selatan adalah ....",["Abdus Samad Al-Palimbani","Syekh Yusuf Al-Makasari","Hamzah Fansuri","Nuruddin Ar-Raniri","Mbah Sholeh Darat"],1],
+["Ulama asal Palembang penulis Hidāyatus Sālikīn dan Sairus Sālikīn adalah ....",["Syekh Nawawi Al-Bantani","Abdurrauf As-Singkili","Abdus Samad Al-Palimbani","Hamzah Fansuri","Mbah Sholeh Darat"],2],
+["Kitab tafsir karya Syekh Nawawi Al-Bantani adalah ....",["Marāh Labīd (Tafsir Munīr)","Bustānus Salātīn","Turjumān al-Mustafīd","Sairus Sālikīn","Zubdatul Asrār"],0],
+["Ulama Semarang penulis tafsir Faid ar-Rahmān berbahasa Jawa pegon, guru KH. Hasyim Asy’ari dan KH. Ahmad Dahlan, adalah ....",["Syekh Yusuf Al-Makasari","Nuruddin Ar-Raniri","Hamzah Fansuri","Abdus Samad Al-Palimbani","Mbah Sholeh Darat"],4],
+["Keteladanan ulama Nusantara yang dapat diterapkan pelajar masa kini adalah ....",["semangat menuntut ilmu dan menyebarkannya lewat lisan, tulisan, dan perbuatan","menyimpan ilmu untuk diri sendiri","berhenti belajar setelah lulus","mengikuti pendapat tanpa memahami","menghindari pergaulan dengan masyarakat"],0],
+["Mbah Sholeh Darat menulis kitab berbahasa Jawa pegon dengan tujuan ....",["hanya bangsawan yang memahaminya","agar ajaran Islam mudah dipahami masyarakat awam","agar tidak terbaca orang asing","agar kitabnya dijual mahal","menggantikan bahasa Arab sepenuhnya"],1],
+["Pasangan ulama dan karya yang benar adalah ....",["Hamzah Fansuri – Turjumān al-Mustafīd","Nuruddin Ar-Raniri – Bustānus Salātīn","Abdurrauf As-Singkili – Asrār al-‘Ārifīn","Syekh Nawawi – Sairus Sālikīn","Abdus Samad – Marāh Labīd"],1]
+];
+const E=[
+["Jelaskan tiga bentuk bersyukur (hati, lisan, perbuatan) beserta contohnya!","Hati: meyakini semua nikmat dari Allah. Lisan: mengucap alhamdulillāh. Perbuatan: memakai nikmat (ilmu, waktu, kesehatan, harta) untuk ibadah dan membantu orang lain, misalnya belajar sungguh-sungguh."],
+["Sebutkan tiga tanda munafik dan hubungannya dengan memenuhi janji!","Berdusta saat bicara, ingkar saat berjanji, berkhianat saat dipercaya. Mengingkari janji meniru sifat munafik; memenuhi janji adalah perintah Allah (Q.S. Al-Mā’idah/5: 1, Al-Isrā’/17: 34)."],
+["Mengapa muslim harus memelihara lisan? Kaitkan dengan Q.S. Qāf/50: 18!","Lisan adalah nikmat sekaligus amanah. Setiap ucapan dicatat malaikat pengawas dan dipertanggungjawabkan, jadi berkatalah baik atau diam."],
+["Langkah menyikapi kabar buruk tentang teman di media sosial sesuai tabayyun dan menutup aib!","Jangan langsung percaya atau menyebarkan; periksa kebenaran lewat sumber terpercaya atau tanya langsung; jika benar, nasihati secara pribadi dan tutupi aibnya (H.R. Muslim)."],
+["Sebutkan empat faktor pemicu perkelahian antarpelajar dan cara mencegahnya!","Internal (emosi labil), keluarga (kurang perhatian), sekolah dan teman sebaya (solidaritas keliru), lingkungan dan media (tontonan kekerasan). Cegah dengan kegiatan positif, persaudaraan, pengawasan, penyadaran, dan sanksi tegas."],
+["Jelaskan tiga tahap pengharaman khamar dalam Al-Qur’an!","Al-Baqarah/2: 219 (dosa besar dan manfaat, dosa lebih besar); An-Nisā’/4: 43 (dilarang salat dalam keadaan mabuk); Al-Mā’idah/5: 90–91 (perbuatan keji dan setan, wajib dijauhi)."],
+["Mengapa narkoba haram padahal tidak disebut dalam Al-Qur’an? Sebutkan tiga dampaknya!","Diqiyaskan dengan khamar karena sama-sama memabukkan dan merusak akal serta jiwa. Dampak: kecanduan, kerusakan fisik dan mental, kriminalitas, rusaknya masa depan."],
+["Tiga langkah menolak ajakan miras atau narkoba dan alasan agamanya!","Menolak tegas dan sopan, menjauh dari lingkungan itu, mencari teman baik atau melapor ke orang tua/guru. Alasan: haram, merusak akal, dan perbuatan yang harus dijauhi (Q.S. Al-Mā’idah/5: 90)."],
+["Perbedaan khutbah, tablig, dan dakwah!","Khutbah: oleh khatib (laki-laki), terikat rukun dan syarat, waktu ibadah tertentu. Tablig: menyampaikan ajaran Islam, laki-laki atau perempuan, tidak terikat rukun, setiap waktu. Dakwah: mengajak pada kebaikan dan mencegah kemungkaran, paling luas (lisan, perbuatan, tulisan, harta)."],
+["Tuliskan rukun khutbah Jumat dan minimal empat syarat khatib!","Rukun: hamdalah, selawat Nabi, wasiat takwa, ayat Al-Qur’an, doa untuk mukminin (khutbah kedua). Syarat: laki-laki balig berakal, suci hadas dan najis, menutup aurat, berdiri jika mampu, duduk di antara dua khutbah, berurutan."],
+["Sebutkan empat bentuk dakwah beserta contohnya!","Bil lisan (ceramah, nasihat), bil hal (meneladani akhlak baik), bil mal (berinfak, galang dana), bil kitabah (menulis artikel atau konten positif)."],
+["Pilih dua ulama Indonesia: jelaskan peran, karya, dan keteladanannya!","Contoh: Hamzah Fansuri (sufi dan sastrawan; Asrār al-‘Ārifīn, Syarāb al-‘Āsyiqīn); Abdurrauf As-Singkili (Turjumān al-Mustafīd); Nawawi Al-Bantani (Marāh Labīd, Nashā’ihul ‘Ibād). Teladan: tekun belajar, menulis, dan mengajar."]
+];
+const N=[
+[["mengucap syahadat dan berbakti kepada orang tua","salat lima waktu dan menyingkirkan gangguan dari jalan","ucapan lā ilāha illallāh dan menyingkirkan gangguan dari jalan","menuntut ilmu dan menyingkirkan gangguan dari jalan","ucapan lā ilāha illallāh dan sifat malu"],2],
+[["Al-Baqarah/2: 219","Al-Isrā’/17: 36","Al-Hujurāt/49: 6","Al-Anfāl/8: 27","Al-Mā’idah/5: 1"],4],
+[["berdusta ketika berbicara","ingkar ketika berjanji","berkhianat ketika dipercaya","malas ketika beribadah","menunda ketika diajak"],1],
+[["tidak datang dan menganggap janji gugur karena ada halangan","datang terlambat tanpa kabar lalu menyalahkan keadaan","mengirim pesan bahwa ia pasti hadir tepat waktu","memberi kabar, meminta maaf, dan menjadwalkan ulang","memberi kabar saja lalu tidak berbuat apa-apa lagi"],3],
+[["ditambah nikmatnya oleh Allah Swt.","dijauhkan dari semua ujian hidup","diampuni tanpa perlu beramal","dilipatgandakan hartanya saja","dicukupkan tanpa perlu berusaha"],0],
+[["mengucap alhamdulillāh setiap menerima rezeki","meyakini bahwa nikmat berasal dari Allah Swt.","menceritakan nikmat yang didapat kepada banyak orang","memanfaatkan ilmu dan harta untuk hal bermanfaat dan membantu sesama","menyimpan seluruh nikmat agar tidak habis"],3],
+[["hanya ucapan buruk yang dicatat malaikat","setiap ucapan dicatat malaikat pengawas","ucapan dicatat hanya saat berada di tempat ibadah","ucapan yang dibisikkan dalam hati pasti dihukum","lisan boleh bebas selama tidak menyakiti"],1],
+[["Budi meneruskan kabar yang belum jelas","Cindy menertawakan kekurangan temannya","Doni terus berbicara agar suasana ramai","Eko membalas hinaan dengan hinaan","Ani memilih diam ketika sedang marah"],4],
+[["Allah melapangkan rezekinya","Allah memberinya jabatan di dunia","Allah menutupi aibnya di dunia dan akhirat","Allah menghapus aibnya hanya di akhirat","ia dipuji manusia atas kebaikannya"],2],
+[["memeriksa dan mengklarifikasi kebenarannya","meneruskannya dengan tambahan “katanya”","menunggu sampai banyak yang mengomentari","menyebarkannya agar teman lain waspada","menyimpannya sebagai bahan pembicaraan"],0],
+[["pengaruh teman sebaya","kurangnya perhatian orang tua","lingkungan tempat tinggal yang rawan","tontonan yang mengandung kekerasan","emosi yang belum stabil dan mudah terpancing"],4],
+[["korban luka atau jiwa","eratnya persaudaraan antarpelajar","rusaknya fasilitas sekolah","tercorengnya nama baik sekolah","berurusan dengan pihak berwajib"],1],
+[["membentuk kelompok agar ditakuti sekolah lain","membalas ejekan agar tidak dianggap lemah","mengabaikan teman yang sedang berselisih","mengisi waktu luang dengan kegiatan positif","menyelesaikan masalah dengan adu kekuatan"],3],
+[["Sandi memihak kelompok yang lebih kuat","Tono merekam perkelahian untuk disebarkan","Rafi mendamaikan dua temannya yang bertengkar","Umar menjauhi kedua temannya selamanya","Vino menyoraki temannya yang berkelahi"],2],
+[["khamar dan setiap khamar haram","mubah jika diminum sedikit","makruh dan sebaiknya dihindari","obat jika diminum saat sakit","halal selama tidak menghilangkan kesadaran"],0],
+[["An-Nisā’ 43 → Al-Baqarah 219 → Al-Mā’idah 90","Al-Mā’idah 90 → Al-Baqarah 219 → An-Nisā’ 43","Al-Baqarah 219 → Al-Mā’idah 90 → An-Nisā’ 43","Al-Baqarah 219 → An-Nisā’ 43 → Al-Mā’idah 90","An-Nisā’ 43 → Al-Mā’idah 90 → Al-Baqarah 219"],3],
+[["perbuatan makruh yang sebaiknya dihindari","perbuatan keji dan termasuk perbuatan setan","kebiasaan jahiliah yang dimaafkan","sarana mencari keberuntungan","perbuatan mubah jika dilakukan sedikit"],1],
+[["sama-sama berbentuk cair","sama-sama berasal dari tumbuhan","sama-sama disebut namanya dalam Al-Qur’an","sama-sama mahal dan sulit didapat","sama-sama memabukkan dan merusak akal"],4],
+[["dibeli bebas agar cepat sembuh","dikonsumsi rutin agar tubuh kuat","sesuai resep dan pengawasan tenaga medis","diminum untuk menghilangkan stres","dibagikan kepada teman yang membutuhkan"],2],
+[["menolak tegas dan menjauh dari ajakan itu","mencoba sedikit agar dianggap setia kawan","ikut hadir asal tidak sampai meminumnya","pura-pura ikut lalu membuangnya diam-diam","menerima agar temannya tidak tersinggung"],0],
+[["ceramah","khutbah","tablig","dakwah","kultum"],1],
+[["bersalaman dengan jemaah","mengumandangkan iqamah","membaca azan kedua","membaca selawat kepada Nabi Saw.","membaca doa iftitah"],3],
+[["1), 3), dan 5)","2), 3), dan 5)","3), 4), dan 5)","1), 3), dan 4)","1), 2), dan 4)"],4],
+[["satu khutbah sebelum salat Jumat sambil duduk","dua khutbah sesudah salat Jumat","dua khutbah sebelum salat, duduk sebentar di antaranya","satu khutbah sesudah salat Jumat","dua khutbah sebelum salat tanpa duduk di antaranya"],2],
+[["sesudah salat id","sebelum salat id","bersamaan dengan salat id","sebelum takbir pertama","setelah azan"],0],
+[["bil lisan","bil mal","bil kitabah","bil qira’ah","bil hal"],4],
+[["bil lisan","bil kitabah","bil hal","bil mal","bil ilmi"],3],
+[["al-hikmah (bijaksana)","al-mau’izhah al-hasanah","al-mujādalah billatī hiya ahsan","al-jidāl bil bātil","at-targhīb wat-tarhīb"],1],
+[["setiap muslim wajib menyampaikan sesuai ilmunya","hanya ulama besar yang boleh menyampaikan","menyampaikan hanya sah di dalam masjid","hanya laki-laki yang berhak menyampaikan","penyampai harus hafal seluruh Al-Qur’an"],0],
+[["diampuni dosanya","dimudahkan rezekinya","beruntung","dilindungi dari ujian","dimasukkan surga tanpa hisab"],2],
+[["Nuruddin Ar-Raniri","Syekh Nawawi Al-Bantani","Abdurrauf As-Singkili","Hamzah Fansuri","Syekh Yusuf Al-Makasari"],3],
+[["Hamzah Fansuri","Nuruddin Ar-Raniri","Abdurrauf As-Singkili","Syekh Yusuf Al-Makasari","Abdus Samad Al-Palimbani"],1],
+[["Hamzah Fansuri","Nuruddin Ar-Raniri","Mbah Sholeh Darat","Syekh Nawawi Al-Bantani","Abdurrauf As-Singkili"],4],
+[["Syekh Yusuf Al-Makasari","Abdus Samad Al-Palimbani","Hamzah Fansuri","Nuruddin Ar-Raniri","Mbah Sholeh Darat"],0],
+[["Syekh Nawawi Al-Bantani","Abdurrauf As-Singkili","Abdus Samad Al-Palimbani","Hamzah Fansuri","Mbah Sholeh Darat"],2],
+[["Bustānus Salātīn","Turjumān al-Mustafīd","Sairus Sālikīn","Zubdatul Asrār","Marāh Labīd (Tafsir Munīr)"],4],
+[["Syekh Yusuf Al-Makasari","Mbah Sholeh Darat","Nuruddin Ar-Raniri","Hamzah Fansuri","Abdus Samad Al-Palimbani"],1],
+[["menyimpan ilmu rapat-rapat agar tidak disalahgunakan orang lain","berhenti belajar setelah lulus dari sekolah","mengikuti pendapat siapa pun tanpa memahami dalilnya","tekun belajar lalu mengajarkan ilmu lewat lisan, tulisan, dan teladan","menjauhi masyarakat agar lebih fokus beribadah"],3],
+[["agar ajaran Islam mudah dipahami masyarakat awam","agar hanya kalangan bangsawan yang memahaminya","agar tidak terbaca oleh penjajah dan orang asing","agar kitabnya laku dijual di pasar","agar bahasa Arab tidak lagi dipelajari"],0],
+[["Hamzah Fansuri – Turjumān al-Mustafīd","Abdurrauf As-Singkili – Asrār al-‘Ārifīn","Nuruddin Ar-Raniri – Bustānus Salātīn","Syekh Nawawi – Sairus Sālikīn","Abdus Samad – Marāh Labīd"],2]
+];
+N.forEach((n,i)=>{M[i][1]=n[0];M[i][2]=n[1]});
+const L="ABCDE";let ok=0,done=0;
+const mc=document.getElementById("mc"),es=document.getElementById("es");
+function build(){ok=0;done=0;mc.innerHTML="";es.innerHTML="";
+M.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+d.innerHTML='<p><span class="n">'+(i+1)+'.</span> '+q[0]+'</p>';
+q[1].forEach((t,j)=>{const b=document.createElement("button");b.className="o";b.innerHTML='<i>'+L[j]+'.</i><span>'+t+'</span>';b.onclick=()=>pick(d,q,j);d.appendChild(b)});
+mc.appendChild(d)});
+E.forEach((q,i)=>{const d=document.createElement("div");d.className="q";
+d.innerHTML='<p><span class="n">'+(41+i)+'.</span> '+q[0]+'</p>';
+const b=document.createElement("button");b.className="b g";b.textContent="Lihat kunci";
+b.onclick=()=>{let k=d.querySelector(".k");if(k){k.remove();b.textContent="Lihat kunci"}else{k=document.createElement("div");k.className="k";k.textContent=q[1];d.appendChild(k);b.textContent="Sembunyikan kunci"}};
+d.appendChild(b);es.appendChild(d)});
+document.getElementById("res").style.display="none";upd()}
+function pick(d,q,j){const bs=d.querySelectorAll(".o");bs.forEach((b,x)=>{b.disabled=true;if(x===q[2])b.classList.add("ok");else if(x===j)b.classList.add("no")});
+const g=j===q[2];done++;if(g)ok++;
+const f=document.createElement("p");f.className="fb "+(g?"ok":"no");
+f.textContent=g?"Benar!":"Belum tepat. Jawaban yang benar: "+L[q[2]]+".";
+if(q[3])f.textContent+=" "+q[3];d.appendChild(f);upd();
+if(done===M.length){const r=document.getElementById("res");r.style.display="block";r.innerHTML="<h2 style='margin:0'>Skor akhir: "+ok+" / "+M.length+" ("+Math.round(ok/M.length*100)+"%)</h2>"}}
+function upd(){document.getElementById("ok").textContent=ok;document.getElementById("tot").textContent=done;document.getElementById("pr").textContent=done}
+document.getElementById("rs").onclick=()=>{build();scrollTo(0,0)};
+build();
+</script></body></html>
